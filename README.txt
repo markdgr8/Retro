@@ -1,8 +1,10 @@
-MAI BALL ONLINE JUDGING
-1. Create a GitHub repository and upload all files in this folder.
-2. In Render, create a Blueprint from that repository (render.yaml).
-3. Set HOST_PIN and JUDGE_CODE to different private codes when prompted.
-4. Deploy. Open the public HTTPS URL for host login. Open projector view to show QR. Give judges the judge code separately.
-5. Test on two phones using mobile data before the event. Judges use the same browser for revisions. Each registered judge must complete all nine artists before reveal.
-6. Export CSV after judging. Render starter and persistent disk are paid; disk retains scores across restarts. Use a fresh deployment for another event.
-No local Python or same Wi-Fi needed. Hosting is not included or performed. Ties: overall then lip sync then stage presence; remaining ties and costume ties are displayed jointly.
+MAI BALL ONLINE JUDGING V1.1 — FREE PLAN
+1. Extract ZIP and upload all five files to the root of existing Retro GitHub repository, replacing old versions. Commit changes.
+2. Cancel old Render payment dialog. Create or retry Blueprint for Retro/main; default render.yaml path.
+3. Confirm both web service and PostgreSQL show Free and no paid disk. If payment is still requested, stop; Render may require account verification.
+4. Set HOST_PIN and JUDGE_CODE to different private codes. Deploy and wait for Live status.
+5. Open HTTPS service URL, log in as host, open projector view and share judge code privately.
+6. Test two phones with mobile data before real judging (use a separate test deployment or have test judges complete all nine scorecards; no reset feature). All registered judges must complete nine scorecards before reveal. Lock then reveal. Export CSV immediately after event.
+Free database is temporary; check expiry in Render and export before expiry. Free web service may sleep when idle; allow startup time. No local Python required. No migration of old SQLite scores included.
+Ties: overall then lip sync then stage presence; remaining ties and costume ties displayed jointly.
+Verification: Python and JavaScript syntax checks passed. Live PostgreSQL and Flask integration not tested in this environment.

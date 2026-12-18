@@ -2,19 +2,22 @@ services:
   - type: web
     name: mai-ball-judging
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
-    disk:
-      name: scores
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
-      - key: DB_PATH
-        value: /var/data/scores.db
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mai-ball-scores
+          property: connectionString
       - key: SECRET_KEY
         generateValue: true
       - key: HOST_PIN
         sync: false
       - key: JUDGE_CODE
         sync: false
+databases:
+  - name: mai-ball-scores
+    plan: free
+    databaseName: maiball
+    user: maiball
